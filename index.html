@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Gestionale Formazione per P.A. Communications SRL — accesso riservato, soggetti in formazione nelle aziende clienti, livelli di accesso e permessi.">
+<link rel="icon" href="data:,">
+<title>Gestionale Formazione — P.A. Communications SRL</title>
+<!-- Modulo stili: presentazione e adattamento mobile / desktop -->
+<link rel="stylesheet" href="assets/stili.css">
+</head>
+<body data-vista="login">
+
+<!-- Icone interfaccia: simboli vettoriali semplici e coerenti -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></symbol>
+    <symbol id="i-aziende" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V21"/><path d="M15 10h3.5A1.5 1.5 0 0 1 20 11.5V21"/><path d="M2.5 21h19"/><path d="M7.5 8h1.6M7.5 11.5h1.6M7.5 15h1.6M11 8h1.2M11 11.5h1.2"/></symbol>
+    <symbol id="i-soggetti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c.7-3.2 3-4.8 6-4.8s5.3 1.6 6 4.8"/><path d="M15.8 5.2a3.4 3.4 0 0 1 0 5.7M17.6 15.5c1.9.6 3.1 2 3.5 4.5"/></symbol>
+    <symbol id="i-formazioni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 8.2 12 12.4l9.2-4.2Z"/><path d="M6.5 10.4v4.4c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.4"/><path d="M21.2 8.2v5.3"/></symbol>
+    <symbol id="i-altro" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></symbol>
+    <symbol id="i-scadenze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-catalogo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 21 8l-9 4.8L3 8Z"/><path d="m3.6 12.4 8.4 4.5 8.4-4.5"/><path d="m3.6 16.4 8.4 4.5 8.4-4.5"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5h16.5"/><path d="M7 20.5v-6M11.5 20.5V6.5M16 20.5v-9.5M20 20.5V9"/></symbol>
+    <symbol id="i-utenti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.4"/><path d="M4 20c.7-3.2 3-4.8 6-4.8 1.7 0 3.1.5 4.2 1.5"/><path d="M15.5 17.5l2 2 3.8-4"/></symbol>
+    <symbol id="i-sicurezza" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.6v5.6c0 4.6 3 7.8 7 9.8 4-2 7-5.2 7-9.8V5.6Z"/><path d="m9 11.8 2.2 2.2L15.4 9.6"/></symbol>
+    <symbol id="i-aggiorna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3.8v4h-4"/></symbol>
+    <symbol id="i-esci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13A1.5 1.5 0 0 1 18.5 20H14"/><path d="M3.5 12h11M11 7.5 15.5 12 11 16.5"/></symbol>
+    <symbol id="i-chiudi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-utente" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.5-5.2 7-5.2s6.2 1.8 7 5.2"/></symbol>
+  </defs>
+</svg>
+
+<!-- Schermata di accesso: il gestionale resta bloccato senza account valido.
+     Nessun blocco marchio qui: l'unica intestazione applicativa è la barra
+     superiore dell'app (su desktop il marchio sta nella barra laterale). -->
+<section class="login-vista" id="vista-login" aria-label="Accesso al gestionale">
+  <div class="login-card">
+    <h1 id="login-titolo">Accedi</h1>
+    <p class="intro" id="login-intro">P.A. Communications SRL — accesso riservato agli utenti autorizzati, con account personale e livello assegnato.</p>
+    <p class="login-caricamento" id="login-caricamento" hidden>Verifica della sessione in corso…</p>
+    <p class="login-errore" id="login-errore" role="alert" hidden></p>
+    <p class="login-info" id="login-info" role="status" hidden></p>
+
+    <div id="login-moduli">
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" autocomplete="username" inputmode="email"
+               placeholder="nome@azienda.it" maxlength="120">
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <div class="password-riga">
+          <input type="password" id="login-password" autocomplete="current-password"
+                 placeholder="La tua password personale">
+          <button class="btn-mostra" type="button" id="btn-mostra-password"
+                  aria-label="Mostra password">Mostra</button>
+        </div>
+      </div>
+      <p class="riga-recupero">
+        <button class="btn-link" type="button" id="btn-password-dimenticata">Password dimenticata?</button>
+      </p>
+      <button class="btn-login" type="submit" id="btn-login">Accedi</button>
+      <p class="form-note">Non è prevista registrazione pubblica: gli account sono creati
+      dall'amministratore, che assegna a ciascuno il livello di accesso.</p>
+    </form>
+
+    <form id="recupero-form" novalidate hidden>
+      <div class="field">
+        <label for="recupero-email">Email dell'account</label>
+        <input type="email" id="recupero-email" autocomplete="username" inputmode="email"
+               placeholder="nome@azienda.it" maxlength="120"
+               aria-describedby="recupero-email-errore">
+        <p class="errore-campo" id="recupero-email-errore" role="alert" hidden></p>
+      </div>
+      <button class="btn-login" type="submit" id="btn-recupero">Invia link di recupero</button>
+      <button class="btn-secondario btn-login-secondario" type="button" id="btn-torna-accesso">Torna all'accesso</button>
+      <p class="form-note">Il link arriva via email e resta valido per un tempo limitato.
+      Se non lo trovi, controlla anche la cartella spam.</p>
+    </form>
+
+    <form id="nuova-password-form" novalidate hidden>
+      <div class="field">
+        <label for="nuova-password">Nuova password</label>
+        <div class="password-riga">
+          <input type="password" id="nuova-password" autocomplete="new-password"
+                 placeholder="Scegli una nuova password" maxlength="72"
+                 aria-describedby="nuova-password-errore requisiti-password">
+          <button class="btn-mostra" type="button" data-mostra="nuova-password"
+                  aria-label="Mostra la nuova password">Mostra</button>
+        </div>
+        <p class="errore-campo" id="nuova-password-errore" role="alert" hidden></p>
+      </div>
+      <ul class="requisiti-password" id="requisiti-password" aria-label="Requisiti della password">
+        <li data-requisito="lunghezza">Almeno 10 caratteri</li>
+        <li data-requisito="maiuscola">Una lettera maiuscola</li>
+        <li data-requisito="minuscola">Una lettera minuscola</li>
+        <li data-requisito="numero">Un numero</li>
+        <li data-requisito="speciale">Un carattere speciale (es. ! ? #)</li>
+      </ul>
+      <div class="field">
+        <label for="conferma-password">Conferma nuova password</label>
+        <div class="password-riga">
+          <input type="password" id="conferma-password" autocomplete="new-password"
+                 placeholder="Ripeti la nuova password" maxlength="72"
+                 aria-describedby="conferma-password-errore">
+          <button class="btn-mostra" type="button" data-mostra="conferma-password"
+                  aria-label="Mostra la conferma della password">Mostra</button>
+        </div>
+        <p class="errore-campo" id="conferma-password-errore" role="alert" hidden></p>
+      </div>
+      <button class="btn-login" type="submit" id="btn-nuova-password">Salva nuova password</button>
+      <button class="btn-secondario btn-login-secondario" type="button" id="btn-nuovo-link">Richiedi un nuovo link</button>
+      <p class="form-note">Al termine dovrai accedere con la nuova password.
+      Se il link è scaduto, richiedine uno nuovo.</p>
+    </form>
+    </div>
+  </div>
+</section>
+
+<!-- Gestionale: visibile soltanto dopo accesso e profilo verificati -->
+<div id="vista-app" hidden>
+
+  <!-- Barra superiore compatta -->
+  <header class="appbar">
+    <span class="marchio marchio-piccolo" aria-hidden="true"><svg><use href="#i-formazioni"/></svg></span>
+    <span class="appbar-titoli">
+      <strong>Gestionale Formazione</strong>
+      <span>P.A. Communications SRL</span>
+    </span>
+    <span class="stato-archivio" id="badge-collegamento" role="status"
+          aria-label="Archivio protetto collegato">
+      <span class="punto-verde" aria-hidden="true"></span>
+      <span class="stato-testo">Archivio collegato</span>
+    </span>
+    <button class="btn-avatar" type="button" id="btn-profilo"
+            aria-haspopup="dialog" aria-expanded="false" aria-controls="pannello-profilo"
+            aria-label="Apri il menu profilo">
+      <span id="utente-iniziali" aria-hidden="true"><svg><use href="#i-utente"/></svg></span>
+    </button>
+  </header>
+
+  <!-- Barra laterale desktop: tutte le sezioni -->
+  <nav class="tabs" aria-label="Sezioni del gestionale">
+    <div class="sidebar-marchio">
+      <span class="marchio" aria-hidden="true"><svg><use href="#i-formazioni"/></svg></span>
+      <span class="sidebar-titoli">
+        <strong>Gestionale Formazione</strong>
+        <span>P.A. Communications SRL</span>
+      </span>
+    </div>
+    <div class="tabs-inner" role="tablist" aria-label="Sezioni">
+      <button class="tab-btn" role="tab" data-tab="dashboard" aria-selected="true"><svg aria-hidden="true"><use href="#i-dashboard"/></svg><span>Dashboard</span></button>
+      <button class="tab-btn" role="tab" data-tab="aziende" aria-selected="false"><svg aria-hidden="true"><use href="#i-aziende"/></svg><span>Aziende</span><span class="count" id="count-aziende-laterale">0</span></button>
+      <button class="tab-btn" role="tab" data-tab="soggetti" aria-selected="false"><svg aria-hidden="true"><use href="#i-soggetti"/></svg><span>Soggetti</span><span class="count" id="count-soggetti-laterale">0</span></button>
+      <button class="tab-btn" role="tab" data-tab="formazioni" aria-selected="false"><svg aria-hidden="true"><use href="#i-formazioni"/></svg><span>Formazioni</span></button>
+      <button class="tab-btn" role="tab" data-tab="scadenze" aria-selected="false"><svg aria-hidden="true"><use href="#i-scadenze"/></svg><span>Scadenze</span></button>
+      <button class="tab-btn" role="tab" data-tab="catalogo" aria-selected="false"><svg aria-hidden="true"><use href="#i-catalogo"/></svg><span>Catalogo</span></button>
+      <button class="tab-btn" role="tab" data-tab="report" aria-selected="false"><svg aria-hidden="true"><use href="#i-report"/></svg><span>Report</span></button>
+      <button class="tab-btn" role="tab" data-tab="utenti" aria-selected="false"><svg aria-hidden="true"><use href="#i-utenti"/></svg><span>Utenti e permessi</span></button>
+      <button class="tab-btn" role="tab" data-tab="sicurezza" aria-selected="false"><svg aria-hidden="true"><use href="#i-sicurezza"/></svg><span>Sicurezza e registro</span></button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <section class="panel active" id="panel-dashboard" aria-label="Dashboard">
+      <div class="saluto-riga">
+        <h2 id="dashboard-saluto">Dashboard</h2>
+        <p class="saluto-data" id="dashboard-data"></p>
+      </div>
+      <div class="kpi-grid">
+        <button class="kpi" type="button" data-goto="aziende">
+          <span class="num" id="kpi-aziende">0</span><span class="label">Aziende</span>
+        </button>
+        <button class="kpi" type="button" data-goto="soggetti">
+          <span class="num" id="kpi-soggetti">0</span><span class="label">Soggetti</span>
+        </button>
+        <button class="kpi" type="button" data-goto="formazioni">
+          <span class="num" id="kpi-incorso">0</span><span class="label">In corso</span>
+        </button>
+        <button class="kpi kpi-err" type="button" id="kpi-errori-btn"
+                aria-label="Schede con errori da correggere">
+          <span class="num" id="kpi-errori">0</span><span class="label">Errori</span>
+        </button>
+      </div>
+      <div class="card card-snella" id="azioni-rapide" hidden>
+        <h3>Azioni rapide</h3>
+        <div class="azioni-rapide-bottoni" id="azioni-rapide-bottoni"></div>
+      </div>
+      <div class="dashboard-colonne">
+        <div class="card card-snella">
+          <div class="card-testata">
+            <h3>Scadenze prossime</h3>
+            <button class="link-sezione" type="button" data-goto="scadenze">Vedi tutte</button>
+          </div>
+          <div class="row-list row-list-snella" id="dashboard-scadenze"></div>
+        </div>
+        <div class="card card-snella">
+          <h3>Da controllare</h3>
+          <div class="row-list row-list-snella" id="da-controllare"></div>
+        </div>
+      </div>
+      <div class="card card-snella sezione-spazio" id="attivita-recente" hidden>
+        <h3>Attività recente</h3>
+        <div class="log-list" id="attivita-recente-list"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-aziende" aria-label="Aziende">
+      <div class="panel-testata">
+        <div>
+          <h2>Aziende</h2>
+          <p class="panel-intro">Aziende clienti visibili con il tuo livello.</p>
+        </div>
+        <div class="azioni-riga" id="aziende-azioni"></div>
+      </div>
+      <div class="azienda-grid" id="aziende-grid"></div>
+    </section>
+
+    <section class="panel" id="panel-soggetti" aria-label="Soggetti">
+      <div class="panel-testata">
+        <div>
+          <h2>Soggetti</h2>
+          <p class="panel-intro">Persone in formazione, con azienda e qualifica.</p>
+        </div>
+        <div class="azioni-riga" id="soggetti-azioni"></div>
+      </div>
+      <div class="filters">
+        <div class="field field-ricerca">
+          <label for="f-search">Cerca nome, azienda, qualifica o codice fiscale</label>
+          <input type="search" id="f-search" placeholder="Esempio: Mario Rossi" maxlength="90" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-azienda">Azienda</label>
+          <select id="f-azienda"></select>
+        </div>
+        <div class="field check-field">
+          <label for="f-errori"><input type="checkbox" id="f-errori">Solo errori</label>
+        </div>
+      </div>
+      <p class="results-count" id="results-count" aria-live="polite"></p>
+      <div class="subject-list" id="soggetti-list"></div>
+    </section>
+
+    <section class="panel" id="panel-formazioni" aria-label="Formazioni">
+      <div class="panel-testata">
+        <div>
+          <h2>Formazioni</h2>
+          <p class="panel-intro">Percorsi ordinati per data di inizio, con periodo e stato.</p>
+        </div>
+        <div class="azioni-riga" id="formazioni-azioni"></div>
+      </div>
+      <div class="filters filters-due">
+        <div class="field field-ricerca">
+          <label for="ff-search">Cerca soggetto o corso</label>
+          <input type="search" id="ff-search" placeholder="Esempio: Sicurezza" maxlength="90" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="ff-stato">Stato</label>
+          <select id="ff-stato">
+            <option value="">Tutti gli stati</option>
+            <option value="da_iniziare">Da iniziare</option>
+            <option value="in_corso">In corso</option>
+            <option value="completata">Completata</option>
+            <option value="sospesa">Sospesa</option>
+            <option value="annullata">Annullata</option>
+          </select>
+        </div>
+      </div>
+      <p class="results-count" id="formazioni-count" aria-live="polite"></p>
+      <div class="row-list" id="formazioni-list"></div>
+    </section>
+
+    <section class="panel" id="panel-scadenze" aria-label="Scadenze">
+      <h2>Scadenze</h2>
+      <p class="panel-intro">Date di fine formazione in ordine, rispetto a oggi. Completate e annullate non compaiono.</p>
+      <div class="row-list" id="scadenze-list"></div>
+    </section>
+
+    <section class="panel" id="panel-catalogo" aria-label="Catalogo qualifiche e corsi">
+      <h2>Catalogo</h2>
+      <p class="panel-intro">Elenchi controllati di qualifiche e corsi, scelti da soggetti e formazioni.</p>
+      <div class="card card-snella">
+        <div class="panel-testata">
+          <div>
+            <h3>Qualifiche</h3>
+            <p class="sub">Ruoli dei soggetti nelle aziende clienti.</p>
+          </div>
+          <div class="azioni-riga" id="qualifiche-azioni"></div>
+        </div>
+        <div class="row-list row-list-snella" id="qualifiche-list"></div>
+      </div>
+      <div class="card card-snella sezione-spazio">
+        <div class="panel-testata">
+          <div>
+            <h3>Corsi</h3>
+            <p class="sub">Percorsi formativi proposti alle aziende.</p>
+          </div>
+          <div class="azioni-riga" id="corsi-azioni"></div>
+        </div>
+        <div class="row-list row-list-snella" id="corsi-list"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-report" aria-label="Report">
+      <h2>Report</h2>
+      <p class="panel-intro">Riepilogo delle schede visibili, per azienda e per stato.</p>
+      <div class="report-grid">
+        <div class="card card-snella">
+          <h3>Soggetti per azienda</h3>
+          <table class="report" id="report-aziende">
+            <thead><tr><th>Azienda</th><th class="num">Soggetti</th><th class="num">In corso</th><th class="num">Errori</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card card-snella">
+          <h3>Formazioni per stato</h3>
+          <table class="report" id="report-stati">
+            <thead><tr><th>Stato</th><th class="num">Formazioni</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <button class="btn-download" id="btn-csv" type="button">Scarica elenco (CSV)</button>
+      <p class="form-note" id="export-nota"></p>
+    </section>
+
+    <section class="panel" id="panel-utenti" aria-label="Utenti e permessi">
+      <h2>Utenti e permessi</h2>
+      <p class="panel-intro">Il livello di ciascun utente decide cosa vede e cosa può fare. La colonna evidenziata è il tuo livello.</p>
+      <p class="panel-intro" id="utenti-nota"></p>
+      <div class="utenti-grid" id="utenti-list"></div>
+      <div class="card card-snella sezione-spazio">
+        <h3>Matrice dei permessi</h3>
+        <p class="sub">Regole applicate a inserimenti, modifiche, eliminazioni, export, utenti, registro e visibilità.</p>
+        <table class="report" id="matrice-permessi"><thead></thead><tbody></tbody></table>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-sicurezza" aria-label="Sicurezza e registro attività">
+      <h2>Sicurezza e registro</h2>
+      <p class="panel-intro" id="sicurezza-riepilogo"></p>
+      <div class="card card-snella">
+        <h3>Verifiche sulla pagina collegata</h3>
+        <p class="sub">Controlli eseguiti dal vivo su accesso, permessi, testi inseriti ed export.</p>
+        <div class="check-list" id="controlli-list"></div>
+      </div>
+      <div class="card card-snella sezione-spazio" id="registro-card" hidden>
+        <h3>Registro attività</h3>
+        <p class="sub">Accessi, inserimenti, modifiche, eliminazioni ed export. Visibile soltanto all'amministratore.</p>
+        <div class="log-list" id="registro-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Navigazione inferiore mobile: cinque destinazioni principali -->
+  <nav class="bottom-nav" aria-label="Navigazione principale">
+    <button class="tab-btn" type="button" data-tab="dashboard" aria-selected="true">
+      <svg aria-hidden="true"><use href="#i-dashboard"/></svg><span>Dashboard</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="aziende" aria-selected="false">
+      <svg aria-hidden="true"><use href="#i-aziende"/></svg><span>Aziende</span>
+      <span class="count" id="count-aziende">0</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="soggetti" aria-selected="false">
+      <svg aria-hidden="true"><use href="#i-soggetti"/></svg><span>Soggetti</span>
+      <span class="count" id="count-soggetti">0</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="formazioni" aria-selected="false">
+      <svg aria-hidden="true"><use href="#i-formazioni"/></svg><span>Formazioni</span>
+    </button>
+    <button class="tab-btn" type="button" id="btn-altro" aria-selected="false"
+            aria-haspopup="dialog" aria-expanded="false" aria-controls="pannello-altro">
+      <svg aria-hidden="true"><use href="#i-altro"/></svg><span>Altro</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Pannello Altro: sezioni secondarie su mobile -->
+<div class="foglio" id="pannello-altro" role="dialog" aria-modal="true" aria-labelledby="altro-titolo" hidden>
+  <div class="foglio-pannello">
+    <div class="foglio-testata">
+      <h2 id="altro-titolo">Altre sezioni</h2>
+      <button class="btn-chiudi" type="button" data-chiudi-pannello aria-label="Chiudi il pannello">
+        <svg aria-hidden="true"><use href="#i-chiudi"/></svg>
+      </button>
+    </div>
+    <div class="foglio-voci">
+      <button class="foglio-voce tab-btn" type="button" data-tab="scadenze" aria-selected="false">
+        <svg aria-hidden="true"><use href="#i-scadenze"/></svg>
+        <span><strong>Scadenze</strong><span>Date di fine formazione in ordine</span></span>
+      </button>
+      <button class="foglio-voce tab-btn" type="button" data-tab="catalogo" aria-selected="false">
+        <svg aria-hidden="true"><use href="#i-catalogo"/></svg>
+        <span><strong>Catalogo</strong><span>Qualifiche e corsi</span></span>
+      </button>
+      <button class="foglio-voce tab-btn" type="button" data-tab="report" aria-selected="false">
+        <svg aria-hidden="true"><use href="#i-report"/></svg>
+        <span><strong>Report</strong><span>Riepiloghi ed export CSV</span></span>
+      </button>
+      <button class="foglio-voce tab-btn" type="button" data-tab="utenti" aria-selected="false">
+        <svg aria-hidden="true"><use href="#i-utenti"/></svg>
+        <span><strong>Utenti e permessi</strong><span>Livelli di accesso e matrice</span></span>
+      </button>
+      <button class="foglio-voce tab-btn" type="button" data-tab="sicurezza" aria-selected="false">
+        <svg aria-hidden="true"><use href="#i-sicurezza"/></svg>
+        <span><strong>Sicurezza e registro</strong><span>Controlli e attività registrata</span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Menu profilo: identità, livello, permessi, aggiorna ed esci -->
+<div class="foglio foglio-profilo" id="pannello-profilo" role="dialog" aria-modal="true" aria-labelledby="profilo-titolo" hidden>
+  <div class="foglio-pannello">
+    <div class="foglio-testata">
+      <h2 id="profilo-titolo">Profilo</h2>
+      <button class="btn-chiudi" type="button" data-chiudi-pannello aria-label="Chiudi il menu profilo">
+        <svg aria-hidden="true"><use href="#i-chiudi"/></svg>
+      </button>
+    </div>
+    <div class="profilo-identita">
+      <span class="avatar-grande" id="utente-iniziali-grandi" aria-hidden="true"><svg><use href="#i-utente"/></svg></span>
+      <div class="profilo-testi">
+        <strong id="utente-nome"></strong>
+        <span class="utente-email" id="utente-email"></span>
+        <span class="profilo-pillole">
+          <span class="pill incorso" id="utente-livello"></span>
+          <span class="pill sospesa" id="utente-azienda" hidden></span>
+        </span>
+      </div>
+    </div>
+    <p class="profilo-descrizione" id="livello-descrizione"></p>
+    <div class="perm-chips" id="utente-permessi" aria-label="Permessi del tuo livello"></div>
+    <div class="profilo-azioni">
+      <button class="btn-secondario" type="button" id="btn-aggiorna">
+        <svg aria-hidden="true"><use href="#i-aggiorna"/></svg>Aggiorna dati
+      </button>
+      <button class="btn-secondario btn-esci" type="button" id="btn-esci">
+        <svg aria-hidden="true"><use href="#i-esci"/></svg>Esci
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Finestra: inserimento scheda -->
+<div class="overlay" id="overlay-form" role="dialog" aria-modal="true" aria-labelledby="form-title">
+  <div class="dialog">
+    <h2 id="form-title">Nuova scheda</h2>
+    <p class="intro" id="form-intro"></p>
+    <form id="modulo-form" novalidate>
+      <div class="form-grid" id="form-campi"></div>
+      <p class="login-errore" id="form-errore-generale" role="alert" hidden></p>
+      <div class="form-actions">
+        <button class="btn-cancel" type="button" id="btn-annulla-modulo">Annulla</button>
+        <button class="btn-save" type="submit" id="btn-salva">Salva</button>
+      </div>
+      <p class="form-note">I campi con * sono obbligatori. Gli errori sono segnalati in rosso sotto il campo.</p>
+    </form>
+  </div>
+</div>
+
+<!-- Finestra: conferma export o eliminazione -->
+<div class="overlay" id="overlay-conferma" role="dialog" aria-modal="true" aria-labelledby="conferma-titolo">
+  <div class="dialog dialog-conferma">
+    <h2 id="conferma-titolo">Confermi?</h2>
+    <p class="intro" id="conferma-testo"></p>
+    <div class="field" id="conferma-testo-blocco" hidden>
+      <label for="conferma-input">Scrivi ELIMINA per confermare</label>
+      <input type="text" id="conferma-input" autocomplete="off" maxlength="20">
+    </div>
+    <div class="form-actions">
+      <button class="btn-cancel" type="button" id="btn-annulla-conferma">Annulla</button>
+      <button class="btn-save" type="button" id="btn-conferma">Conferma</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Moduli separati per responsabilità: configurazione, permessi, regole,
+     autenticazione, archivio dati, servizi, interfaccia, avvio -->
+<script src="assets/configurazione.js"></script>
+<script src="assets/permessi.js"></script>
+<script src="assets/regole.js"></script>
+<script src="assets/autenticazione.js"></script>
+<script src="assets/recupero-password.js"></script>
+<script src="assets/archivio-dati.js"></script>
+<script src="assets/servizi.js"></script>
+<script src="assets/interfaccia.js"></script>
+<script src="assets/avvio.js"></script>
+</body>
+</html>
