@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Gestionale Formazione per P.A. Communications SRL — accesso riservato, soggetti in formazione nelle aziende clienti, livelli di accesso e permessi.">
+<meta name="description" content="Gestionale Formazione per P.A. Communications SRL, software DevShare SRL. Accesso riservato. Assistenza e richieste: info@devsharesrl.it.">
+<meta name="author" content="DevShare SRL">
 <link rel="icon" href="data:,">
-<title>Gestionale Formazione — P.A. Communications SRL</title>
+<title>Gestionale Formazione — DevShare SRL per P.A. Communications SRL</title>
 <!-- Modulo stili: presentazione e adattamento mobile / desktop -->
 <link rel="stylesheet" href="assets/stili.css">
 </head>
@@ -32,11 +33,13 @@
   </defs>
 </svg>
 
-<!-- Schermata di accesso: il gestionale resta bloccato senza account valido.
-     Nessun blocco marchio qui: l'unica intestazione applicativa è la barra
-     superiore dell'app (su desktop il marchio sta nella barra laterale). -->
+<!-- Schermata di accesso firmata DevShare SRL: il gestionale resta bloccato senza account valido. -->
 <section class="login-vista" id="vista-login" aria-label="Accesso al gestionale">
   <div class="login-card">
+    <div class="firma-devshare" aria-label="Software DevShare SRL">
+      <span class="firma-devshare-logo" aria-hidden="true">&lt;DS/&gt;</span>
+      <span><strong>DevShare SRL</strong><small>Software e assistenza</small></span>
+    </div>
     <h1 id="login-titolo">Accedi</h1>
     <p class="intro" id="login-intro">P.A. Communications SRL — accesso riservato agli utenti autorizzati, con account personale e livello assegnato.</p>
     <p class="login-caricamento" id="login-caricamento" hidden>Verifica della sessione in corso…</p>
@@ -117,6 +120,10 @@
       Se il link è scaduto, richiedine uno nuovo.</p>
     </form>
     </div>
+    <footer class="firma-footer">
+      <strong>Software DevShare SRL</strong>
+      <span>Assistenza e richieste: <a href="mailto:info@devsharesrl.it">info@devsharesrl.it</a></span>
+    </footer>
   </div>
 </section>
 
@@ -128,7 +135,7 @@
     <span class="marchio marchio-piccolo" aria-hidden="true"><svg><use href="#i-formazioni"/></svg></span>
     <span class="appbar-titoli">
       <strong>Gestionale Formazione</strong>
-      <span>P.A. Communications SRL</span>
+      <span>P.A. Communications SRL · DevShare SRL</span>
     </span>
     <span class="stato-archivio" id="badge-collegamento" role="status"
           aria-label="Archivio protetto collegato">
@@ -148,7 +155,7 @@
       <span class="marchio" aria-hidden="true"><svg><use href="#i-formazioni"/></svg></span>
       <span class="sidebar-titoli">
         <strong>Gestionale Formazione</strong>
-        <span>P.A. Communications SRL</span>
+        <span>P.A. Communications SRL · DevShare SRL</span>
       </span>
     </div>
     <div class="tabs-inner" role="tablist" aria-label="Sezioni">
@@ -162,6 +169,11 @@
       <button class="tab-btn" role="tab" data-tab="utenti" aria-selected="false"><svg aria-hidden="true"><use href="#i-utenti"/></svg><span>Utenti e permessi</span></button>
       <button class="tab-btn" role="tab" data-tab="sicurezza" aria-selected="false"><svg aria-hidden="true"><use href="#i-sicurezza"/></svg><span>Sicurezza e registro</span></button>
     </div>
+    <footer class="sidebar-footer">
+      <strong>Software DevShare SRL</strong>
+      <span>Assistenza e richieste</span>
+      <a href="mailto:info@devsharesrl.it">info@devsharesrl.it</a>
+    </footer>
   </nav>
 
   <main class="wrap">
@@ -355,6 +367,10 @@
       </div>
     </section>
 
+    <footer class="app-footer">
+      <strong>Software DevShare SRL</strong>
+      <span>Assistenza e richieste: <a href="mailto:info@devsharesrl.it">info@devsharesrl.it</a></span>
+    </footer>
   </main>
 
   <!-- Navigazione inferiore mobile: cinque destinazioni principali -->
@@ -436,6 +452,7 @@
     </div>
     <p class="profilo-descrizione" id="livello-descrizione"></p>
     <div class="perm-chips" id="utente-permessi" aria-label="Permessi del tuo livello"></div>
+    <p class="profilo-assistenza"><strong>Software DevShare SRL</strong><br>Assistenza e richieste: <a href="mailto:info@devsharesrl.it">info@devsharesrl.it</a></p>
     <div class="profilo-azioni">
       <button class="btn-secondario" type="button" id="btn-aggiorna">
         <svg aria-hidden="true"><use href="#i-aggiorna"/></svg>Aggiorna dati

@@ -519,3 +519,19 @@ table.report tr.totale td{border-bottom:none;border-top:2px solid var(--line)}
 @media (min-width:1024px){.toast{bottom:24px}}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.err-toast{background:var(--err);color:#fff}
+
+/* Firma e assistenza DevShare SRL */
+.firma-devshare{display:flex;align-items:center;gap:11px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.firma-devshare-logo{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:42px;padding:0 8px;border-radius:11px;background:var(--brand);color:#fff;font-weight:900;letter-spacing:-.04em}
+@media (prefers-color-scheme:dark){.firma-devshare-logo{color:#0c1220}}
+.firma-devshare span:last-child{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.firma-devshare strong{font-size:1.08rem}.firma-devshare small{color:var(--muted);font-weight:700}
+.firma-footer,.app-footer{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;text-align:center;color:var(--muted);font-size:.88rem}
+.firma-footer{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.app-footer{margin-top:28px;padding:16px 8px 4px;border-top:1px solid var(--line)}
+.firma-footer a,.app-footer a,.sidebar-footer a,.profilo-assistenza a{color:var(--brand-dark);font-weight:800;overflow-wrap:anywhere}
+.sidebar-footer{display:flex;flex-direction:column;gap:2px;margin-top:auto;padding:16px 6px 2px;border-top:1px solid rgba(255,255,255,.16);font-size:.82rem}
+.sidebar-footer strong{color:#fff}.sidebar-footer a{color:#fff}
+.profilo-assistenza{margin:16px 0 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--muted)}
+.profilo-assistenza strong{color:var(--ink)}
+@media (max-width:420px){.firma-footer,.app-footer{flex-direction:column;align-items:center}}
