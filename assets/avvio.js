@@ -44,7 +44,7 @@
   var SCHERMATE_ACCESSO = {
     "accesso": {
       form: "login-form", titolo: "Accedi",
-      intro: "P.A. Communications SRL — accesso riservato agli utenti autorizzati, con account personale e livello assegnato.",
+      intro: "[DA PERSONALIZZARE: nome azienda] — accesso riservato agli utenti autorizzati, con account personale e livello assegnato.",
       fuoco: "login-email"
     },
     "recupero": {
