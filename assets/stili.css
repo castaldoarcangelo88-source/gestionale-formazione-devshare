@@ -63,7 +63,7 @@ svg{flex:none}
   padding:6px 12px;min-height:52px;
   background:var(--surface);border-bottom:1px solid var(--line);
 }
-.appbar-titoli{flex:1}
+.appbar-titoli{flex:1;min-width:0;overflow-wrap:anywhere}
 .stato-archivio{
   display:inline-flex;align-items:center;gap:7px;flex:none;
   font-size:.8rem;font-weight:700;color:var(--muted);
@@ -525,7 +525,7 @@ table.report tr.totale td{border-bottom:none;border-top:2px solid var(--line)}
 .firma-azienda-logo{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:42px;padding:0 8px;border-radius:11px;background:var(--brand);color:#fff;font-weight:900;letter-spacing:-.04em}
 @media (prefers-color-scheme:dark){.firma-azienda-logo{color:#0c1220}}
 .firma-azienda span:last-child{display:flex;flex-direction:column;line-height:1.15;min-width:0}
-.firma-azienda strong{font-size:1.08rem}.firma-azienda small{color:var(--muted);font-weight:700}
+.firma-azienda strong{font-size:1.08rem;overflow-wrap:anywhere}.firma-azienda small{color:var(--muted);font-weight:700;overflow-wrap:anywhere}
 .firma-footer,.app-footer{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;text-align:center;color:var(--muted);font-size:.88rem}
 .firma-footer{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
 .app-footer{margin-top:28px;padding:16px 8px 4px;border-top:1px solid var(--line)}
